@@ -1,0 +1,83 @@
+{
+  "app_version": "1.0.0",
+  "min_supported_version": "1.0.0",
+  "featured_library_ids": ["1", "3"],
+  "update_message": null,
+  "libraries": [
+    {
+      "id": "1",
+      "name": "SwiftUI Utils",
+      "description": "A modern SwiftUI toolkit for rapid iOS development with reusable components and utilities.",
+      "icon": "📱",
+      "tags": ["SwiftUI", "UI", "Utils", "iOS"],
+      "version": "1.0.0",
+      "author": "Victor Dart",
+      "license": "MIT",
+      "githubURL": "https://github.com/yourusername/swiftui-utils",
+      "documentationURL": "https://docs.example.com/swiftui-utils",
+      "installationInstructions": "Swift Package Manager:\n.package(url: \"https://github.com/yourusername/swiftui-utils\", from: \"1.0.0\")",
+      "demoType": "code",
+      "demoContent": {
+        "title": "Quick Start",
+        "description": "Here's how to use SwiftUI Utils in your project",
+        "codeSnippets": [
+          {
+            "language": "swift",
+            "code": "import SwiftUIUtils\n\nstruct ContentView: View {\n    var body: some View {\n        CustomButton(\"Tap me!\") {\n            print(\"Button tapped\")\n        }\n    }\n}",
+            "description": "Basic usage example"
+          }
+        ],
+        "imageURLs": null,
+        "videoURL": null
+      }
+    },
+    {
+      "id": "2",
+      "name": "NetworkKit",
+      "description": "Simple and elegant networking layer for Swift applications with async/await support.",
+      "icon": "🔧",
+      "tags": ["Networking", "API", "Swift"],
+      "version": "2.1.0",
+      "author": "Victor Dart",
+      "license": "MIT",
+      "githubURL": "https://github.com/yourusername/networkkit",
+      "documentationURL": null,
+      "installationInstructions": "CocoaPods:\npod 'NetworkKit', '~> 2.1'",
+      "demoType": "code",
+      "demoContent": {
+        "title": "Making API Calls",
+        "description": "Simple API requests with NetworkKit",
+        "codeSnippets": [
+          {
+            "language": "swift",
+            "code": "let response = try await NetworkKit\n    .shared\n    .request(.get, \"https://api.example.com/data\")",
+            "description": "GET request example"
+          }
+        ],
+        "imageURLs": null,
+        "videoURL": null
+      }
+    },
+    {
+      "id": "3",
+      "name": "DesignSystem",
+      "description": "Comprehensive design system with reusable UI components, colors, and typography for consistent app design.",
+      "icon": "🎨",
+      "tags": ["Design", "UI", "Components"],
+      "version": "1.5.2",
+      "author": "Victor Dart",
+      "license": "Apache 2.0",
+      "githubURL": "https://github.com/yourusername/design-system",
+      "documentationURL": "https://design.example.com",
+      "installationInstructions": "Swift Package Manager:\n.package(url: \"https://github.com/yourusername/design-system\", from: \"1.5.0\")",
+      "demoType": "interactive",
+      "demoContent": {
+        "title": "Component Gallery",
+        "description": "Explore all available components",
+        "codeSnippets": null,
+        "imageURLs": null,
+        "videoURL": null
+      }
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 
 > **Last Updated:** 2025-11-14
 > **Repository:** xvictorxdart/claudeTest
-> **Status:** Initial setup - Repository currently empty
+> **Status:** Active Development - iOS SwiftUI Library Showcase App
 
 ## Purpose
 
@@ -28,18 +28,28 @@ This file serves as a comprehensive guide for AI assistants (particularly Claude
 ## Project Overview
 
 ### Description
-*To be filled: Brief description of what this project does, its purpose, and target audience.*
+LibraryShowcase is a modern iOS application built with SwiftUI to showcase personal library projects and development work. It features a splash screen with backend integration, a searchable library list, and detailed views with interactive demos.
+
+**Target Audience:** iOS developers who want to showcase their libraries, frameworks, or personal projects in a professional mobile app.
 
 ### Tech Stack
-*To be filled: List of primary technologies, frameworks, and languages used.*
 
-- **Language:** TBD
-- **Framework:** TBD
-- **Build Tool:** TBD
-- **Package Manager:** TBD
+- **Language:** Swift 5.9+
+- **Framework:** SwiftUI 4.0
+- **Platform:** iOS 16.0+
+- **Architecture:** MVVM (Model-View-ViewModel)
+- **Networking:** URLSession with async/await
+- **Build Tool:** Xcode 15.0+
+- **Package Manager:** Swift Package Manager (SPM)
 
 ### Project Goals
-*To be filled: High-level goals and objectives of the project.*
+
+1. Provide a production-ready iOS app boilerplate for showcasing projects
+2. Demonstrate modern SwiftUI best practices and patterns
+3. Implement clean MVVM architecture with separation of concerns
+4. Include backend integration capabilities with fallback to mock data
+5. Create reusable, well-documented components
+6. Follow iOS Human Interface Guidelines for native look and feel
 
 ---
 
@@ -47,28 +57,34 @@ This file serves as a comprehensive guide for AI assistants (particularly Claude
 
 ```
 claudeTest/
-├── .git/                 # Git version control
-└── CLAUDE.md            # This file
-```
-
-*Note: As the project grows, update this structure to reflect the actual directory layout.*
-
-### Typical Structure (Template)
-```
-project/
-├── src/                 # Source code
-│   ├── components/      # Reusable components
-│   ├── services/        # Business logic and services
-│   ├── utils/          # Utility functions
-│   └── index.js        # Entry point
-├── tests/              # Test files
-├── docs/               # Documentation
-├── config/             # Configuration files
-├── scripts/            # Build and utility scripts
-├── .github/            # GitHub workflows and templates
-├── package.json        # Dependencies and scripts
-├── README.md           # User-facing documentation
-└── CLAUDE.md          # This file
+├── .git/                      # Git version control
+├── LibraryShowcase/           # Main app source code
+│   ├── App/                   # App entry point and coordinator
+│   │   ├── LibraryShowcaseApp.swift
+│   │   └── AppCoordinator.swift
+│   ├── Core/                  # Core functionality
+│   │   ├── Networking/        # API client and networking
+│   │   └── Extensions/        # Swift/SwiftUI extensions
+│   ├── Models/                # Data models
+│   │   ├── Library.swift
+│   │   └── AppConfig.swift
+│   ├── ViewModels/            # MVVM ViewModels
+│   │   ├── SplashViewModel.swift
+│   │   ├── HomeViewModel.swift
+│   │   └── LibraryDetailViewModel.swift
+│   ├── Views/                 # SwiftUI Views
+│   │   ├── Splash/
+│   │   ├── Home/
+│   │   ├── Detail/
+│   │   └── Components/
+│   ├── Config/                # App configuration
+│   │   └── AppConfiguration.swift
+│   └── Resources/             # Assets and mock data
+│       └── MockData.json
+├── CLAUDE.md                  # This file (AI assistant guide)
+├── README.md                  # User documentation
+├── QUICKSTART.md              # Quick setup guide
+└── .gitignore                 # Git ignore rules
 ```
 
 ---
@@ -139,14 +155,14 @@ Closes #123
 
 ### Naming Conventions
 
-*To be filled based on project language and style guide.*
-
-**Example (JavaScript/TypeScript):**
+**Swift/SwiftUI Conventions:**
+- Types (Classes, Structs, Enums, Protocols): `PascalCase`
 - Variables and functions: `camelCase`
-- Classes and interfaces: `PascalCase`
-- Constants: `UPPER_SNAKE_CASE`
-- Private properties: `_prefixedCamelCase` or use `#privateField`
-- Files: `kebab-case.js` or `PascalCase.tsx` for components
+- Constants: `camelCase` (not UPPER_SNAKE_CASE in Swift)
+- Private properties: prefix with `private` keyword
+- Files: `PascalCase.swift` matching the main type name
+- SwiftUI Views: `PascalCase` ending with `View` (e.g., `SplashView.swift`)
+- ViewModels: `PascalCase` ending with `ViewModel` (e.g., `HomeViewModel.swift`)
 
 ### Code Organization
 
@@ -165,16 +181,23 @@ Closes #123
 
 ## Architecture and Design Patterns
 
-*To be filled as architecture emerges.*
-
 ### Patterns in Use
-- **MVC/MVVM/MVP:** TBD
-- **Dependency Injection:** TBD
-- **Observer/PubSub:** TBD
-- **Factory/Builder:** TBD
+- **MVVM (Model-View-ViewModel):** Separates UI from business logic
+  - Models: Pure data structures (`Library`, `AppConfig`)
+  - Views: SwiftUI declarative UI components
+  - ViewModels: `@MainActor` classes with `@Published` properties
+- **Coordinator Pattern:** `AppCoordinator` manages navigation and app state
+- **Repository Pattern:** `APIClient` abstracts data access
+- **Observer Pattern:** SwiftUI's `@Published` and `ObservableObject`
+- **Singleton:** `APIClient.shared` for network requests
 
 ### Key Architectural Decisions
-*Document important architectural decisions and their rationale.*
+
+1. **MVVM over MVC:** Better testability and separation of concerns
+2. **Actor for APIClient:** Thread-safe networking with Swift concurrency
+3. **@MainActor for ViewModels:** Ensures UI updates on main thread
+4. **Mock data support:** Allows development without backend
+5. **iOS 16+ minimum:** Enables use of NavigationStack and latest SwiftUI features
 
 ---
 
